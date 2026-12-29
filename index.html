@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070b14" />
+  <meta name="description" content="SHAHED SWAPON — Personal Portfolio" />
+  <title>SHAHED SWAPON | Personal Portfolio</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: rgba(16, 25, 43, .78);
+      --panel-solid: #10192b;
+      --text: #f4f7ff;
+      --muted: #9ba9c2;
+      --blue: #4da3ff;
+      --cyan: #68e0ff;
+      --line: rgba(125, 165, 220, .16);
+      --shadow: 0 24px 80px rgba(0,0,0,.38);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background:
+        radial-gradient(ellipse at 78% 10%, rgba(26,111,220,.18), transparent 34%),
+        radial-gradient(ellipse at 8% 45%, rgba(22,83,160,.12), transparent 35%),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    .nav-wrap { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(18px); background: rgba(7,11,20,.78); border-bottom: 1px solid var(--line); }
+    nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 850; letter-spacing: .09em; font-size: 15px; }
+    .brand span { color: var(--blue); }
+    .nav-links { display: flex; gap: 28px; align-items: center; color: var(--muted); font-size: 13px; }
+    .nav-links a:hover { color: var(--cyan); }
+    .menu { display: none; border: 1px solid var(--line); color: var(--text); background: var(--panel); border-radius: 10px; padding: 8px 12px; }
+    .hero { min-height: 690px; display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 55px; padding: 85px 0 100px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--cyan); text-transform: uppercase; letter-spacing: .18em; font-size: 11px; font-weight: 800; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 16px var(--cyan); }
+    h1 { font-size: clamp(43px, 7vw, 78px); line-height: 1.04; letter-spacing: -.055em; margin: 22px 0 20px; }
+    h1 span { color: transparent; background: linear-gradient(100deg, #fff 5%, #78baff 55%, #54e2ff); background-clip: text; -webkit-background-clip: text; }
+    .lead { color: var(--muted); font-size: 17px; max-width: 590px; margin: 0 0 30px; }
+    .actions { display: flex; gap: 13px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 11px; font-size: 13px; font-weight: 750; border: 1px solid var(--line); transition: .2s ease; }
+    .btn-primary { color: #04101e; border: 0; background: linear-gradient(110deg, #61adff, #6ce5ff); box-shadow: 0 10px 30px rgba(57,150,255,.22); }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-ghost { color: var(--text); background: rgba(255,255,255,.025); }
+    .visual { min-height: 390px; display: grid; place-items: center; position: relative; }
+    .orbit { width: min(340px, 75vw); aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(95,174,255,.25); display: grid; place-items: center; position: relative; box-shadow: 0 0 90px rgba(37,129,230,.10), inset 0 0 70px rgba(37,129,230,.08); }
+    .orbit:before, .orbit:after { content: ""; position: absolute; border: 1px solid rgba(95,174,255,.15); border-radius: 50%; }
+    .orbit:before { inset: 25px; } .orbit:after { inset: 52px; }
+    .avatar { width: 190px; height: 190px; border-radius: 50%; display: block; position: relative; z-index: 1; object-fit: cover; object-position: center 35%; border: 2px solid rgba(119,195,255,.75); box-shadow: 0 0 55px rgba(47,143,255,.35); }
+    .float-card { position: absolute; z-index: 2; padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px; background: rgba(13,23,40,.88); backdrop-filter: blur(12px); box-shadow: var(--shadow); font-size: 12px; color: #c6d5ec; }
+    .float-card strong { color: white; display: block; font-size: 13px; }
+    .fc-one { top: 13%; right: -2%; } .fc-two { bottom: 13%; left: -3%; }
+    section { padding: 80px 0; }
+    .section-head { margin-bottom: 34px; }
+    .kicker { color: var(--blue); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; font-weight: 850; }
+    h2 { margin: 8px 0 0; font-size: clamp(29px, 4vw, 43px); letter-spacing: -.04em; line-height: 1.15; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .card { background: linear-gradient(145deg, rgba(18,31,53,.88), rgba(10,17,30,.82)); border: 1px solid var(--line); border-radius: 18px; padding: 27px; box-shadow: var(--shadow); }
+    .card p { color: var(--muted); margin: 10px 0 0; }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .fact { padding: 16px; background: rgba(255,255,255,.025); border: 1px solid var(--line); border-radius: 12px; }
+    .fact small { display: block; color: var(--muted); font-size: 11px; margin-bottom: 5px; }
+    .fact strong { font-size: 14px; }
+    .skills { display: grid; grid-template-columns: repeat(3,1fr); gap: 15px; }
+    .skill { padding: 20px; border: 1px solid var(--line); background: rgba(16,25,43,.65); border-radius: 14px; }
+    .skill b { display: block; margin-bottom: 5px; }
+    .skill span { color: var(--muted); font-size: 12px; }
+    .projects { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .project-top { height: 130px; border-radius: 12px; margin-bottom: 17px; background: radial-gradient(circle at 75% 25%, rgba(91,190,255,.55), transparent 28%), linear-gradient(135deg,#122d50,#0a1220); border: 1px solid var(--line); display: grid; place-items: center; color: #a9d7ff; font-size: 34px; }
+    .project h3 { margin: 0; font-size: 16px; } .project p { color: var(--muted); font-size: 13px; margin: 7px 0 0; }
+    .contact { text-align: center; padding: 45px 25px; }
+    .contact p { max-width: 560px; margin: 14px auto 25px; color: var(--muted); }
+    .socials { display: flex; justify-content: center; gap: 11px; flex-wrap: wrap; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0; color: #7f8da6; font-size: 12px; text-align: center; }
+    @media (max-width: 760px) {
+      .container { width: min(100% - 30px, 600px); }
+      .menu { display: block; }
+      .nav-links { display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 18px 22px; background: #0b1220; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 15px; }
+      .nav-links.open { display: flex; }
+      .hero { min-height: auto; grid-template-columns: 1fr; gap: 30px; padding: 75px 0 65px; }
+      .visual { min-height: 330px; }
+      .orbit { width: 280px; }
+      .avatar { width: 155px; height: 155px; font-size: 50px; }
+      .fc-one { right: 0; } .fc-two { left: 0; }
+      section { padding: 60px 0; }
+      .about-grid, .skills, .projects { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="container">
+      <a class="brand" href="#home">SHAHED<span>.</span></a>
+      <button class="menu" aria-label="Toggle navigation" onclick="document.querySelector('.nav-links').classList.toggle('open')">Menu</button>
+      <div class="nav-links">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <header class="container hero" id="home">
+      <div>
+        <div class="eyebrow"><i class="dot"></i> Welcome to my portfolio</div>
+        <h1>Hi, I'm<br><span>SHAHED SWAPON</span></h1>
+        <p class="lead">This is my personal space on the web. Get to know me, explore what I do, and connect with me.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#projects">Explore my work ↗</a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="visual" aria-label="Decorative portfolio graphic">
+        <div class="orbit"><img class="avatar" src="profile-photo.jpg" alt="SHAHED SWAPON profile photo"></div>
+        <div class="float-card fc-one"><strong>Personal Portfolio</strong>Ideas · Skills · Journey</div>
+        <div class="float-card fc-two"><strong>Let's connect</strong>Open to new opportunities</div>
+      </div>
+    </header>
+
+    <section class="container" id="about">
+      <div class="section-head"><div class="kicker">01 / About</div><h2>A little about me</h2></div>
+      <div class="about-grid">
+        <div class="card">
+          <h3>I'm Shahed Swapon.</h3>
+          <p>Welcome to my portfolio! This website is where I share my background, interests, skills, and projects. I'm currently building my journey and always looking forward to learning, growing, and taking on new challenges.</p>
+        </div>
+        <div class="card facts">
+          <div class="fact"><small>NAME</small><strong>Shahed Swapon</strong></div>
+          <div class="fact"><small>WEBSITE</small><strong>Personal Portfolio</strong></div>
+          <div class="fact"><small>BASED IN</small><strong>Bangladesh</strong></div>
+          <div class="fact"><small>STATUS</small><strong>Always learning</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="skills">
+      <div class="section-head"><div class="kicker">02 / Skills</div><h2>What I'm good at</h2></div>
+      <div class="skills">
+        <div class="skill"><b>Communication</b><span>Connecting and sharing ideas</span></div>
+        <div class="skill"><b>Problem Solving</b><span>Learning through challenges</span></div>
+        <div class="skill"><b>Creativity</b><span>Exploring fresh ideas</span></div>
+      </div>
+      <p style="color:var(--muted);font-size:12px;margin-top:15px">Replace these sample skills with your real skills.</p>
+    </section>
+
+    <section class="container" id="projects">
+      <div class="section-head"><div class="kicker">03 / Projects</div><h2>Featured work</h2></div>
+      <div class="projects">
+        <article class="card project"><div class="project-top">✦</div><h3>Project One</h3><p>Add a short description of your first project here.</p></article>
+        <article class="card project"><div class="project-top">⌘</div><h3>Project Two</h3><p>Showcase something you have created or achieved.</p></article>
+        <article class="card project"><div class="project-top">↗</div><h3>Project Three</h3><p>Share another project, experience, or milestone.</p></article>
+      </div>
+    </section>
+
+    <section class="container" id="contact">
+      <div class="card contact">
+        <div class="kicker">04 / Contact</div><h2>Let's talk.</h2>
+        <p>Have a question, an idea, or an opportunity? I'd be happy to hear from you. Add your real contact links below.</p>
+        <div class="socials">
+          <!-- Replace # with your real profile/contact links -->
+          <a class="btn btn-primary" href="mailto:your-email@example.com">Email me ↗</a>
+          <a class="btn btn-ghost" href="#">Facebook</a>
+          <a class="btn btn-ghost" href="#">Instagram</a>
+          <a class="btn btn-ghost" href="#">WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container">© <span id="year"></span> SHAHED SWAPON. Crafted with care.</div></footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
